@@ -1252,9 +1252,9 @@
   "grup": "Üretim",
   "tur": "t",
   "not": "figcaption",
-  "tr": "Temsili 3D model. Kesit, 7800-1 teknik çiziminden alınmıştır; renkler yüzey seçeneklerini gösterir.",
-  "en": "Representative 3D model. The section is taken from the 7800-1 technical drawing; the colours show surface options.",
-  "de": "Repräsentatives 3D-Modell. Der Querschnitt stammt aus der technischen Zeichnung 7800-1; die Farben zeigen Oberflächenoptionen."
+  "tr": "Temsili 3D model. Kesit, 7800-1 teknik çiziminden alınmıştır; kalıp temsilidir, renkler yüzey seçeneklerini gösterir.",
+  "en": "Representative 3D model. The section is taken from the 7800-1 technical drawing; the die is representative and the colours show surface options.",
+  "de": "Repräsentatives 3D-Modell. Der Querschnitt stammt aus der technischen Zeichnung 7800-1; das Werkzeug ist schematisch, die Farben zeigen Oberflächenoptionen."
  },
  "K168": {
   "grup": "Üretim",
@@ -1276,9 +1276,9 @@
   "grup": "Üretim",
   "tur": "t",
   "not": "p",
-  "tr": "Profilin teknik çiziminden yola çıkarak ekstrüzyon kalıbını tasarlıyoruz. Kalıp ve üretim bilgisi Alufortis bünyesinde kalıyor.",
-  "en": "Starting from the technical drawing of the profile, we design the extrusion die. The die and the production know-how stay within Alufortis.",
-  "de": "Ausgehend von der technischen Zeichnung des Profils konstruieren wir das Extrusionswerkzeug. Werkzeug und Fertigungs-Know-how bleiben bei Alufortis."
+  "tr": "Profilin teknik çiziminden yola çıkarak ekstrüzyon kalıbını tasarlıyor, kalıphanemizde CNC tezgâhlarında işleyerek üretiyoruz. Kalıp ve üretim bilgisi Alufortis bünyesinde kalıyor.",
+  "en": "Starting from the technical drawing of the profile, we design the extrusion die and machine it on CNC in our own die shop. The die and the production know-how stay within Alufortis.",
+  "de": "Ausgehend von der technischen Zeichnung des Profils konstruieren wir das Extrusionswerkzeug und fertigen es im eigenen Werkzeugbau auf CNC-Maschinen. Werkzeug und Fertigungs-Know-how bleiben bei Alufortis."
  },
  "K171": {
   "grup": "Üretim",
@@ -2671,5 +2671,21 @@
   "tr": "Mesaj şu anda gönderilemedi. Lütfen tekrar deneyin ya da doğrudan info@alufortis.com adresine yazın.",
   "en": "The message could not be sent right now. Please try again or write directly to info@alufortis.com.",
   "de": "Die Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an info@alufortis.com."
+ },
+ "K374": {
+  "grup": "Sayfa içi kısa metinler (3D, harita, form)",
+  "tur": "j",
+  "not": "kod metni",
+  "tr": "CNC ile kalıp işleme",
+  "en": "CNC die machining",
+  "de": "CNC-Bearbeitung des Werkzeugs"
+ },
+ "K375": {
+  "grup": "Sayfa içi kısa metinler (3D, harita, form)",
+  "tur": "j",
+  "not": "kod metni",
+  "tr": "Profil kalıptan çıkıyor",
+  "en": "The profile leaves the die",
+  "de": "Das Profil verlässt das Werkzeug"
  }
 }

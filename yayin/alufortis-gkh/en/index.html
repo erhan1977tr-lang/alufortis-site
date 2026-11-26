@@ -101,7 +101,10 @@ footer .brand img{height:68px}
 .stage.video-ready video{opacity:1}
 .stage .poster{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s var(--ease)}
 .stage.has-poster .poster{opacity:1}
-.stage.video-failed .poster,.stage.video-failed video{opacity:0}
+.stage.video-failed video{opacity:0}
+/* the poster (first film frame) carries the hero until the film is in; the 3D extrusion canvas shows only if the poster image itself fails */
+.stage canvas#scene{visibility:hidden}
+.stage.poster-fail canvas#scene{visibility:visible}
 .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(10,13,18,0) 35%,rgba(10,13,18,.62) 100%)}
 .band{position:absolute;opacity:0;text-shadow:var(--tshadow);pointer-events:none;will-change:opacity;isolation:isolate}
 .band.on{pointer-events:auto}
@@ -1179,7 +1182,7 @@ function initHeroOnce() {
   posterLayer.style.backgroundImage = "url('" + HERO_POSTER + "')";
   let started = false;
   const start = () => { if (started) return; started = true; loadHeroBlob().catch(() => { stage.classList.remove('loading'); attachHeroSource(HERO_VIDEO, false); }); };
-  const img = new Image(); img.onload = () => { stage.classList.add('has-poster'); start(); }; img.onerror = start; img.src = HERO_POSTER;
+  const img = new Image(); img.onload = () => { stage.classList.add('has-poster'); start(); }; img.onerror = () => { stage.classList.add('poster-fail'); start(); }; img.src = HERO_POSTER;
   setTimeout(start, 4000);
 }
 async function loadHeroBlob() {
@@ -1245,10 +1248,18 @@ function disableScrub() {
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     clearTimeout(breath);
   }
+  showPosterStill();
   scene.resize(); scene.render(staticState());   // one composed still for the static hero, also on a first load that lands here
   startMobilePlay();
 }
 // phones and small screens: the 20 second film plays muted on its own behind the static copy (about 7 MB); the 3D still stays underneath as the fallback
+// phones, small screens and reduced motion show the poster still over the hero, so the 3D extrusion never sits behind the copy
+let posterStillInited = false;
+function showPosterStill() {
+  if (posterStillInited || !HERO_POSTER) return; posterStillInited = true;
+  $('.poster').style.backgroundImage = "url('" + HERO_POSTER + "')";
+  const img = new Image(); img.onload = () => stage.classList.add('has-poster'); img.onerror = () => stage.classList.add('poster-fail'); img.src = HERO_POSTER;
+}
 let mobilePlayInited = false;
 function startMobilePlay() {
   if (mobilePlayInited || !HERO_VIDEO || RM.matches) return;
